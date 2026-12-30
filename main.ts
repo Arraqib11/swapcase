@@ -1,1 +1,9 @@
-const f=require("fs"),e=process.env,i=e.MAKEFUN_INPUT_DIR||"/input",o=e.MAKEFUN_OUTPUT_DIR||"/output",n=f.readdirSync(i)[0],b=f.readFileSync(i+"/"+n);for(let j=0;j<b.length;j++)if((b[j]|32)>96&&(b[j]|32)<123)b[j]^=32;f.writeFileSync(o+"/"+n.slice(0,-2)+"out",b)
+import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync } from 'node:fs';
+import { join, dirname, basename, resolve } from 'node:path';
+const INPUT = process.env.INPUT_DIR ?? '/input';
+for (const name of existsSync(INPUT) ? readdirSync(INPUT).sort() : []) {
+  const path = resolve(join(INPUT, name));
+  const argv = readFileSync(path);
+  for (let i = 0; i < argv.length; i += 1) if ((argv[i] | 32) - 97 >>> 0 < 26) argv[i] ^= 32;
+  writeFileSync(join('/output', name).slice(0, -2) + 'out', argv);
+}
